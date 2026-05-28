@@ -1,0 +1,32 @@
+<div class="booking-container">
+  <div class="header-section">
+    <button class="btn btn-secondary back-btn" (click)="goBack()">&#8592; Back to Dashboard</button>
+    <h2>Room Booking</h2>
+  </div>
+
+  <div *ngIf="error" class="error-msg">{{ error }}</div>
+
+  <div class="room-grid" *ngIf="rooms.length > 0">
+    <div class="room-card" *ngFor="let room of rooms">
+      <div class="room-header">
+        <h3>Room {{ room.roomNumber }}</h3>
+        <span class="badge" [ngClass]="{'available': room.status === 'Available', 'booked': room.status !== 'Available'}">
+          {{ room.status }}
+        </span>
+      </div>
+      <div class="room-details">
+        <p><strong>Type:</strong> {{ room.roomType }}</p>
+        <p><strong>Price:</strong> ${{ room.price }} / night</p>
+      </div>
+      <button class="btn btn-primary book-btn" 
+              [disabled]="room.status !== 'Available'"
+              (click)="bookRoom(room.id)">
+        {{ room.status === 'Available' ? 'Book Now' : 'Unavailable' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="rooms.length === 0 && !error">
+    <p>Loading rooms...</p>
+  </div>
+</div>
